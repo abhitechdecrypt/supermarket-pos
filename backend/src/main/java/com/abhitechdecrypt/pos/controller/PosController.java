@@ -3,6 +3,7 @@ package com.abhitechdecrypt.pos.controller;
 import com.abhitechdecrypt.pos.dto.PosDtos.*;
 import com.abhitechdecrypt.pos.service.BillingService;
 import com.abhitechdecrypt.pos.service.InventoryService;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
@@ -11,6 +12,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api")
+@Tag(name = "3. POS Billing & Store Barcode Checkout", description = "Scan Store Labels (ADM...), GST Invoicing, and Sale History")
 public class PosController {
 
     private final InventoryService inventoryService;

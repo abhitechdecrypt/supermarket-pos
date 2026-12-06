@@ -4,6 +4,7 @@ import com.abhitechdecrypt.pos.dto.PosDtos.*;
 import com.abhitechdecrypt.pos.model.Category;
 import com.abhitechdecrypt.pos.model.PurchaseOrder;
 import com.abhitechdecrypt.pos.service.InventoryService;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
@@ -13,6 +14,7 @@ import java.util.Map;
 
 @RestController
 @RequestMapping("/api")
+@Tag(name = "2. Catalog, Stock-In & Dual-Barcode Labels", description = "Categories, Products, Manufacturer Barcode Scan, Stock-In, and Label Printing")
 public class CatalogAndInventoryController {
 
     private final InventoryService inventoryService;

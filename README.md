@@ -33,6 +33,11 @@ npm.cmd run dev
 
 Open `http://localhost:5173`.
 
+## Swagger / OpenAPI Documentation (JWT Secured)
+- Swagger UI: `http://localhost:8080/swagger-ui.html`
+- OpenAPI Spec JSON: `http://localhost:8080/v3/api-docs`
+- Click **Authorize** in Swagger UI and paste the JWT returned by `POST /api/auth/login` to test protected endpoints.
+
 ## GitHub OAuth2 Authentication (Optional Setup)
 1. Create an OAuth App at **GitHub → Settings → Developer settings → OAuth Apps**.
 2. Set **Authorization callback URL** to `http://localhost:8080/api/auth/github/callback`.

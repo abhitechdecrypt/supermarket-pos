@@ -5,6 +5,9 @@ import com.abhitechdecrypt.pos.model.User;
 import com.abhitechdecrypt.pos.repository.UserRepository;
 import com.abhitechdecrypt.pos.security.JwtService;
 import com.abhitechdecrypt.pos.service.GitHubOAuthService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.security.SecurityRequirements;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Value;
@@ -23,6 +26,7 @@ import java.util.List;
 import java.util.Map;
 
 @RestController
+@Tag(name = "1. Authentication & Users", description = "JWT Login, GitHub OAuth2, and Admin User Management")
 public class AuthAndUserController {
 
     private final AuthenticationManager authenticationManager;
@@ -60,11 +64,15 @@ public class AuthAndUserController {
     }
 
     @GetMapping("/api/health")
+    @SecurityRequirements
+    @Operation(summary = "Health check (Public)")
     public Map<String, String> health() {
         return Map.of("status", "UP", "service", "Abhitechdecrypt Supermarket POS");
     }
 
     @GetMapping("/api/store-info")
+    @SecurityRequirements
+    @Operation(summary = "Store metadata & GSTIN (Public)")
     public Map<String, String> storeInfo() {
         return Map.of(
                 "name", storeName,
@@ -76,6 +84,8 @@ public class AuthAndUserController {
     }
 
     @GetMapping("/api/auth/providers")
+    @SecurityRequirements
+    @Operation(summary = "Auth providers availability (Public)")
     public AuthProvidersResponse authProviders() {
         return new AuthProvidersResponse(
                 gitHubOAuthService.isConfigured(),
@@ -85,6 +95,8 @@ public class AuthAndUserController {
     }
 
     @PostMapping("/api/auth/github/setup")
+    @SecurityRequirements
+    @Operation(summary = "One-time initial GitHub OAuth setup (Public when unconfigured)")
     public AuthProvidersResponse setupGitHubInitial(@Valid @RequestBody GitHubSetupRequest req) {
         if (gitHubOAuthService.isConfigured()) {
             throw new org.springframework.security.access.AccessDeniedException(
@@ -112,6 +124,8 @@ public class AuthAndUserController {
     }
 
     @PostMapping("/api/auth/login")
+    @SecurityRequirements
+    @Operation(summary = "Sign in with username/password to get JWT Bearer token (Public)")
     public AuthResponse login(@Valid @RequestBody LoginRequest req) {
         authenticationManager.authenticate(
                 new UsernamePasswordAuthenticationToken(req.username().trim(), req.password()));
@@ -121,6 +135,8 @@ public class AuthAndUserController {
     }
 
     @GetMapping("/api/auth/github")
+    @SecurityRequirements
+    @Operation(summary = "Redirect to GitHub OAuth2 login (Public)")
     public void startGitHubOAuth(HttpServletResponse response) throws IOException {
         if (!gitHubOAuthService.isConfigured()) {
             response.sendRedirect(frontendUrl + "/#github_error=github_not_configured");
@@ -130,6 +146,8 @@ public class AuthAndUserController {
     }
 
     @GetMapping("/api/auth/github/callback")
+    @SecurityRequirements
+    @Operation(summary = "GitHub OAuth2 callback handler (Public)")
     public void handleGitHubCallback(@RequestParam(required = false) String code,
                                      @RequestParam(required = false) String state,
                                      @RequestParam(required = false) String error,

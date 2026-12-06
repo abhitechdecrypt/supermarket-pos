@@ -4,6 +4,7 @@ import com.abhitechdecrypt.pos.dto.PosDtos.*;
 import com.abhitechdecrypt.pos.model.Customer;
 import com.abhitechdecrypt.pos.model.Supplier;
 import com.abhitechdecrypt.pos.service.PartyService;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
@@ -13,6 +14,7 @@ import java.util.Map;
 
 @RestController
 @RequestMapping("/api")
+@Tag(name = "4. Customers & Suppliers Ledger", description = "Customer Dues/Credit & Supplier Payables Management")
 public class PartyController {
 
     private final PartyService partyService;

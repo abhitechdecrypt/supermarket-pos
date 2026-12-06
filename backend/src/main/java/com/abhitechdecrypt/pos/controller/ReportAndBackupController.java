@@ -1,6 +1,7 @@
 package com.abhitechdecrypt.pos.controller;
 
 import com.abhitechdecrypt.pos.service.ReportService;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
@@ -12,6 +13,7 @@ import java.util.Map;
 
 @RestController
 @RequestMapping("/api")
+@Tag(name = "5. Dashboard, Reports & Backup", description = "Live Store KPIs, GST/Profit/Stock/Expiry Reports, and Admin JSON Backup")
 public class ReportAndBackupController {
 
     private final ReportService reportService;

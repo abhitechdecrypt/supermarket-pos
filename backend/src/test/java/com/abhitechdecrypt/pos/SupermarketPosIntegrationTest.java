@@ -235,4 +235,21 @@ class SupermarketPosIntegrationTest {
                 .andExpect(jsonPath("$.githubLogin").value("octocat"))
                 .andExpect(jsonPath("$.avatarUrl").value("https://avatars.githubusercontent.com/u/583231?v=4"));
     }
+
+    @Test
+    void testSwaggerOpenApiWithBearerSecurity() throws Exception {
+        mockMvc.perform(get("/v3/api-docs"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.openapi").exists())
+                .andExpect(jsonPath("$.components.securitySchemes.bearerAuth.type").value("http"))
+                .andExpect(jsonPath("$.components.securitySchemes.bearerAuth.scheme").value("bearer"))
+                .andExpect(jsonPath("$.security[0].bearerAuth").isArray());
+
+        mockMvc.perform(get("/swagger-ui/index.html"))
+                .andExpect(status().isOk());
+
+        // Protected endpoints remain locked without JWT
+        mockMvc.perform(get("/api/products"))
+                .andExpect(status().isForbidden());
+    }
 }
