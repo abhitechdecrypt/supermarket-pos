@@ -1,0 +1,32 @@
+# Environment & Local Secrets (NEVER commit)
+.env
+.env.*
+*.env
+application-local.yml
+application-local.yaml
+application-local.properties
+*.pem
+*.key
+*.p12
+*.jks
+
+# Maven / Java / IDEs
+target/
+.idea/
+*.iml
+*.ipr
+*.iws
+.mvn/timing.properties
+hs_err_pid*
+
+# Node / Vite / Frontend
+node_modules/
+dist/
+dist-ssr/
+*.local
+*.tsbuildinfo
+
+# Logs & OS
+*.log
+.DS_Store
+Thumbs.db
