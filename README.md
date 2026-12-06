@@ -38,6 +38,14 @@ Open `http://localhost:5173`.
 - OpenAPI Spec JSON: `http://localhost:8080/v3/api-docs`
 - Click **Authorize** in Swagger UI and paste the JWT returned by `POST /api/auth/login` to test protected endpoints.
 
+## Running Both Apps with Docker Compose
+```powershell
+docker compose up --build -d
+```
+- Frontend (Nginx + Vite production build): `http://localhost:5173`
+- Backend API & Swagger UI: `http://localhost:8080/swagger-ui.html`
+- MySQL 8 Container: `localhost:3307` (internal network `mysql:3306`)
+
 ## GitHub OAuth2 Authentication (Optional Setup)
 1. Create an OAuth App at **GitHub → Settings → Developer settings → OAuth Apps**.
 2. Set **Authorization callback URL** to `http://localhost:8080/api/auth/github/callback`.
