@@ -46,6 +46,19 @@ docker compose up --build -d
 - Backend API & Swagger UI: `http://localhost:8080/swagger-ui.html`
 - MySQL 8 Container: `localhost:3307` (internal network `mysql:3306`)
 
+## CI/CD & Local Automation Scripts
+- **One-Command Local Runner** (loads Windows User env vars automatically):
+  ```powershell
+  .\scripts\dev-local.cmd -Mode mysql   # or -Mode h2
+  ```
+- **Local Pre-PR CI Gate** (secret scan + `mvn test` + `npm run build` + `docker compose config`):
+  ```powershell
+  .\scripts\ci-local.cmd
+  ```
+- **GitHub Actions Workflows**:
+  - `.github/workflows/pr-ci.yml`: Runs on every Pull Request to `main`/`develop` (Maven tests + MySQL service, Vite build, secret scan, Docker image builds).
+  - `.github/workflows/cd-release.yml`: Publishes multi-stage Backend & Frontend Docker images to GitHub Container Registry (`ghcr.io`) on merges to `main` or `v*.*.*` tags (`docker-compose.prod.yml`).
+
 ## GitHub OAuth2 Authentication (Optional Setup)
 1. Create an OAuth App at **GitHub → Settings → Developer settings → OAuth Apps**.
 2. Set **Authorization callback URL** to `http://localhost:8080/api/auth/github/callback`.
